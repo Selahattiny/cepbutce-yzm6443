@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: cepbutce
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeployTrigger: off

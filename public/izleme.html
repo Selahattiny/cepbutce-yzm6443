@@ -1,0 +1,11 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>CepBütçe · İzleme</title><link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/extra.css"><header><nav><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#bdf674"/><path d="M8 15l10-6 10 6-10 6zM8 21l10 6 10-6" stroke="#123f36" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>CepBütçe</a>
+<a href="/">Genel bakış</a><a href="/kanban">Kanban</a><a class="active" href="/izleme">İzleme</a>
+<span class="device">YZM6443</span></nav></header>
+<main><section class="top"><h1>Servis durumu</h1><a href="/health">/health</a><a href="/metrics">/metrics</a><button id="refresh" class="primary">Yenile</button></section>
+<section class="cards"><article class="hero"><div class="label">Sağlık kontrolü</div><b id="health">Kontrol ediliyor</b><small id="time"></small></article>
+<article><div class="label">HTTP istekleri</div><b id="count">–</b><small id="errors"></small></article>
+<article><div class="label">Ortalama işlem süresi</div><b id="ms">–</b><small id="uptime"></small></article></section>
+<article class="log"><h2>Son istekler</h2><table><thead><tr><th>Saat (yerel)</th><th>Yöntem</th><th>Adres</th><th>HTTP</th><th>Süre</th></tr></thead><tbody></tbody></table></article>
+<p class="muted">Sayaçlar bu sunucu örneğine aittir ve yeniden başlatıldığında sıfırlanır. Süre ağ gecikmesini içermez. Son 20 istek bellekte tutulur.</p></main><script type="module" src="/izleme.js"></script></html>
