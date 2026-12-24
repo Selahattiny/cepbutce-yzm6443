@@ -7,7 +7,7 @@ async function refresh(){
     const m=await (await fetch('/metrics')).json()
     $('#count').textContent=m.requests;$('#errors').textContent=m.errors+' hata (4xx / 5xx)'
     $('#ms').textContent=m.averageMs.toLocaleString('tr-TR')+' ms'
-    $('#uptime').textContent=m.uptimeSeconds+' saniyedir çalışıyor'
+    $('#uptime').textContent=m.uptimeSeconds+' sn önce ilk istek alındı'
     $('tbody').replaceChildren(...m.logs.map(l=>{
       const tr=document.createElement('tr')
       for(const value of [new Date(l.time).toLocaleTimeString('tr-TR'),l.method,l.path,l.status,l.ms+' ms']){

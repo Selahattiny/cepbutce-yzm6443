@@ -1,10 +1,11 @@
 // This module uses the Web Fetch API in both Node and the cloud Worker.
 export function createHandler(files) {
-  const started=Date.now(), logs=[]
+  const logs=[];let started
   let count=0,errors=0,total=0
   return function handle(request){
     const start=Date.now(), path=new URL(request.url).pathname
-    const route=({'/':'/index.html','/kanban':'/kanban.html','/izleme':'/izleme.html'})[path]||path
+    started ??= start
+    const route=({'/':'/index.html','/kanban':'/kanban.html','/izleme':'/izleme.html','/devops':'/devops.html'})[path]||path
     const method=['GET','HEAD'].includes(request.method)?request.method:'OTHER'
     let status=200,body,type='application/json'
     if(method==='OTHER'){status=405;body='{}'}

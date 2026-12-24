@@ -1,0 +1,81 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>CepBütçe · DevOps</title><link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/extra.css"><header><nav><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#bdf674"/><path d="M8 15l10-6 10 6-10 6zM8 21l10 6 10-6" stroke="#123f36" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>CepBütçe</a>
+<a href="/">Genel bakış</a><a href="/kanban">Kanban</a><a href="/izleme">İzleme</a>
+<a class="active" href="/devops">DevOps</a><span class="device">YZM6443</span></nav></header>
+<style>.tools a{padding:8px 15px;background:white;border-radius:8px;border:1px solid #dde6e3}pre{font:15px/1.65 monospace;overflow-wrap:anywhere;white-space:pre-wrap;background:#102f30;color:#def9df;border-radius:12px;padding:18px}article{scroll-margin:20px}</style><main><section class="top"><h1>Teknik kanıtlar</h1><div class="tools"><a href="#git">Git geçmişi</a><a href="#test">Otomatik testler</a><a href="#ci">CI/CD yapılandırması</a><a href="#docker">Docker</a></div></section><p class="muted">Doğrulama sırasında alınan çıktılar · Canlı sunucu verileri için İzleme sekmesini açın.</p><article id="git" class="log"><h2>Git geçmişi</h2><p>git log --oneline --graph --decorate --all</p><pre>* 0e523b7 (HEAD -&gt; main) Konteyner dosya sahipliğini düzelt, kanıtları ve çalıştırma rehberini güncelle
+*   3d6d17a feature/operasyon dalını birleştir
+|\  
+| * d2861a9 (feature/operasyon) Kanban kartları ile kabul ölçütlerini, durum ve CSV çıktısını bağla
+| * bc6f599 Node ve Worker için ortak sağlık, log ve metrik uçları ile Docker ve Actions akışını ekle
+|/  
+*   5017b03 feature/panel dalını birleştir
+|\  
+| * 2bb1b46 (feature/panel) Hareket formu, arama, aylık bütçe ve gider grafiğini geliştir
+|/  
+*   61dbb26 feature/hesap dalını birleştir
+|\  
+| * d4b91f3 (feature/hesap) Kuruş hesabı, aylık filtre ve limit kurallarını sekiz testle doğrula
+|/  
+* d912d7f Kapsamı, beş gereksinimi ve tarayıcı veri modelini tanımla
+</pre></article><article id="test" class="log"><h2>Otomatik testler</h2><p>npm test</p><pre>✔ FR-01: virgüllü TL tutarı kuruşa dönüşür (2.216904ms)
+✔ FR-01: negatif, sıfır, fazla basamak ve metin reddedilir (0.542752ms)
+✔ FR-01: geçersiz takvim günü reddedilir (1.592542ms)
+✔ FR-02: güncelleme kayıt sayısını artırmaz (0.342026ms)
+✔ FR-03: ay, Türkçe arama ve tür birlikte uygulanır (8.610608ms)
+✔ FR-04: 150 TL limitte 50 TL aşım (0.497975ms)
+✔ FR-05: gelir dağılıma girmez, bakiye 300 TL (1.055569ms)
+✔ FR-05: boş ayda bakiye sıfırdır (0.154619ms)
+✔ Sağlık kontrolü HTTP 200 ve ok döner (39.284734ms)
+✔ Bilinmeyen adres 404 döner ve sorgu bilgileri loga yazılmaz (1.08333ms)
+✔ Uygulama, Kanban ve izleme sayfaları açılır (1.274302ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 280.777053</pre></article><article id="ci" class="log"><h2>CI/CD yapılandırması</h2><p>GitHub Actions · Uzak çalışma kaydı bekleniyor. Test, paket ve Docker adımları yerelde doğrulandı.</p><pre>name: CepButce
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run build
+      - name: Docker build and smoke test
+        run: bash scripts/smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-worker
+          path: dist/server/index.js
+  deploy:
+    needs: verify
+    if: github.ref == &#x27;refs/heads/main&#x27; &amp;&amp; github.event_name != &#x27;pull_request&#x27; &amp;&amp; vars.RENDER_ENABLED == &#x27;true&#x27;
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render and check health
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          APP: ${{ vars.RENDER_URL }}
+        run: |
+          curl -fsS -X POST &quot;$HOOK&quot; -o /dev/null
+          sleep 30
+          curl --retry 10 --retry-delay 10 --retry-all-errors -fsS &quot;$APP/health&quot; | grep -q &#x27;&quot;ok&quot;&#x27;
+</pre></article><article id="docker" class="log"><h2>Docker</h2><p>docker build · docker ps · /health · docker logs</p><pre>#9 writing image sha256:64354c4d9da38b4b86b878b9342824fbbc20b91d943d9be91cf7e914953244bf done
+#9 naming to docker.io/library/cepbutce:1.1 done
+CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS                    PORTS                      NAMES
+a86121ad5b1e   cepbutce:1.1   &quot;docker-entrypoint.s…&quot;   13 seconds ago   Up 12 seconds (healthy)   127.0.0.1:4176-&gt;3000/tcp   butce-v1
+HTTP/1.1 200 OK
+{&quot;status&quot;:&quot;ok&quot;,&quot;service&quot;:&quot;cepbutce&quot;,&quot;version&quot;:&quot;1.0.0&quot;}
+{&quot;time&quot;:&quot;2026-12-24T17:38:41.481Z&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/metrics&quot;,&quot;status&quot;:200,&quot;ms&quot;:1}
+{&quot;time&quot;:&quot;2026-12-24T17:38:41.588Z&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/health&quot;,&quot;status&quot;:200,&quot;ms&quot;:0}
+{&quot;time&quot;:&quot;2026-12-24T17:38:41.601Z&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/metrics&quot;,&quot;status&quot;:200,&quot;ms&quot;:0}
+{&quot;time&quot;:&quot;2026-12-24T17:38:50.065Z&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/health&quot;,&quot;status&quot;:200,&quot;ms&quot;:0}</pre></article></main></html>
