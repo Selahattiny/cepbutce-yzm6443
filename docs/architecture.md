@@ -21,3 +21,6 @@ Bir tarayıcı profilinin bir defteri vardır. Defterde birden çok hareket ve a
 * limits alanı YYYY-MM → pozitif tam sayı kuruş eşlemesidir. Hareketin tarihinin ilk yedi karakteri ilgili limiti belirler.
 * Aylık bakiye = gelir − gider. Limitten kalan = limit − gider. Arama yalnızca listeyi etkiler.
 * Anahtar cep.v1, kökene ve tarayıcıya özeldir. İlk açılışta örnek kayıtlar yüklenir. Site verisi silinirse değişiklikler kaybolur. Oturum, sunucu yedeği ve cihaz eşitleme yoktur. Paylaşımlı cihazda gerçek finansal veri girmeyin.
+
+## Cloudflare Pages
+https://cepbutce-yzm6443.pages.dev/ adresi Direct Upload ile yayımlandı. dist/pages/_routes.json tüm yolları _worker.js modülüne gönderir. İzleme ve sağlık denetimi de aynı Worker üzerinde çalışır. Docker ile çalıştırma, yerel doğrulama içindir.

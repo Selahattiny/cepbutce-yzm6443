@@ -2,7 +2,7 @@
 
 Kişisel gelir ve giderlerini TL cinsinden izlemek isteyenler için tek kullanıcılı ders projesi. Veriler tarayıcıdaki localStorage içinde kalır. Ekran örnek işlemlerle açılır. Hareketler listesinin altından örnekler kaldırılabilir. Bütçe limiti korunur. Gerçek finansal bilgi veya parola girmeyin.
 
-[Canlı uygulama](https://cepbutce-yzm6443-83d2.gentleloon513.chatgpt.site/) · [Kanban](https://cepbutce-yzm6443-83d2.gentleloon513.chatgpt.site/kanban) · [İzleme](https://cepbutce-yzm6443-83d2.gentleloon513.chatgpt.site/izleme) · [Sağlık](https://cepbutce-yzm6443-83d2.gentleloon513.chatgpt.site/health) · [Mimari ve ölçütler](docs/architecture.md) · [İş akışı](.github/workflows/ci.yml)
+[Canlı uygulama](https://cepbutce-yzm6443.pages.dev/) · [Kanban](https://cepbutce-yzm6443.pages.dev/kanban) · [İzleme](https://cepbutce-yzm6443.pages.dev/izleme) · [Sağlık](https://cepbutce-yzm6443.pages.dev/health) · [Mimari ve ölçütler](docs/architecture.md) · [İş akışı](.github/workflows/ci.yml)
 
 ## Beş temel fonksiyon
 1. FR-01 • İşlem ekle ile gelir veya gider, kategori, ad, tarih ve pozitif TL tutarı girin. Binlik ayırıcı kullanmayın.
@@ -36,13 +36,13 @@ Git geçmişini içeren cepbutce.bundle dosyasından yeni bir çalışma dizini 
 git clone cepbutce.bundle cepbutce
 cd cepbutce
 git remote rename origin bundle
-gh repo create cepbutce --private --source=. --remote=origin --push
+gh repo create cepbutce-yzm6443 --private --source=. --remote=origin --push
 git push origin 'refs/remotes/bundle/feature/*:refs/heads/feature/*'
 ```
 
 Actions sekmesindeki CepButce akışı push, pull_request veya elle çalıştırmada testleri, Worker paketini, Docker imajını ve HTTP kontrolünü doğrular. Yerel karşılığı npm test, npm run build ve bash scripts/smoke.sh komutlarıdır. .github/workflows/ci.yml yapılandırmadır. Yerel log, uzak Actions çalışmasının yerine geçmez.
 
-Buluttaki sürüm Sites üzerinden Cloudflare Worker olarak yayımlanır. npm run build ile dist/server/index.js oluşturulur. Node sunucusu ve Worker aynı handler.js dosyasını kullanır. Docker bu sürümün ayrı çalıştırma seçeneğidir.
+Buluttaki sürüm Cloudflare Pages üzerinde Direct Upload ile yayımlandı. npm run build ile dist/pages dizini oluşturulur. Bu dizinin içeriğini _worker.js ve _routes.json arşivin kökünde olacak şekilde ZIP olarak paketleyin. Cloudflare Pages projesine yükleyin ve /health yanıtını kontrol edin. Node sunucusu ve Worker aynı handler.js dosyasını kullanır. Docker bu sürümün ayrı çalıştırma seçeneğidir.
 İsteğe bağlı ikinci hedef Render için render.yaml ile Blueprint oluşturun. RENDER_DEPLOY_HOOK değerini GitHub Actions secret, RENDER_URL (sonunda / olmadan) ve RENDER_ENABLED=true değerlerini variables olarak ekleyin. main doğrulaması sonrasında hook çağrılır. Sağlık yanıtı sürüm kimliğini kanıtlamaz, Render Events kaydını da kontrol edin. Gizli hook adresini paylaşmayın.
 
 ## İzleme ve proje takibi
