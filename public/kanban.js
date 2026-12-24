@@ -5,7 +5,7 @@ const status=i=>changes[i]||tasks[i][7]||'Done'
 for(let i=1;i<=8;i++)$('#week').add(new Option(i+'. hafta',i))
 function draw(){
   $('.cols').innerHTML=states.map(state=>{
-    const ids=tasks.map((_,i)=>i).filter(i=>status(i)===state&&(!$('#week').value||tasks[i][0]==$('#week').value))
+    const ids=tasks.map((_,i)=>i).filter(i=>status(i)===state&&(!$('#status').value||$('#status').value===state)&&(!$('#week').value||tasks[i][0]==$('#week').value))
     return '<div class="col"><h2>'+state+'<span>'+ids.length+'</span></h2>'+ids.map(i=>{
       const [week,tag,title,description,c1,c2,evidence]=tasks[i]
       return '<details><summary><small>#'+(i+1)+' · '+tag+' · '+week+'. hafta</small>'+title+'</summary><p>'+description+'</p><p><b>Kabul ölçütleri</b><br>1. '+c1+'<br>2. '+c2+'</p><p><b>Kanıt / durum</b><br>'+evidence+'</p><select aria-label="Durum" data-id="'+i+'">'+states.map(s=>'<option '+(s===state?'selected':'')+'>'+s+'</option>').join('')+'</select></details>'
@@ -16,7 +16,7 @@ function draw(){
   })
 }
 $('#reset').onclick=()=>{if(confirm('Kartlar yayımlanan duruma dönsün mü?')){changes={};localStorage.removeItem('board.v1');draw()}}
-$('#week').onchange=draw
+$('#status').onchange=$('#week').onchange=draw
 $('#download').onclick=()=>{
   const rows=[['ID','Hafta','Etiket','Başlık','Description','Acceptance Criteria 1','Acceptance Criteria 2','Evidence','Durum'],...tasks.map((t,i)=>[i+1,...t.slice(0,7),status(i)])]
   const a=document.createElement('a');a.download='Kanban.csv'
