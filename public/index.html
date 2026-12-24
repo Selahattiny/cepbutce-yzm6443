@@ -1,0 +1,29 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CepBütçe · Genel bakış</title><link rel="stylesheet" href="/style.css">
+<header><nav><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#bdf674"/><path d="M8 15l10-6 10 6-10 6zM8 21l10 6 10-6" stroke="#123f36" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>CepBütçe</a>
+<a class="active" href="/">Genel bakış</a><a href="/kanban">Kanban</a><a href="/izleme">İzleme</a>
+<span class="device">Bu cihazda kayıtlı</span></nav></header>
+<main><section class="top"><h1>Genel bakış</h1>
+<div class="month"><button id="prev" aria-label="Önceki ay">‹</button><strong id="period"></strong><button id="next" aria-label="Sonraki ay">›</button></div>
+<button class="primary" id="add">＋ İşlem ekle</button></section>
+<section class="cards">
+<article class="hero"><div class="waves"></div><div class="label">Aylık bakiye</div><b id="balance"></b><small>Gelir − gider</small></article>
+<article><div class="label"><i class="ico" data-icon="in"></i>Toplam gelir</div><b id="income"></b><small id="ins"></small></article>
+<article><div class="label"><i class="ico red" data-icon="out"></i>Toplam gider</div><b id="expense"></b><small id="outs"></small></article>
+</section>
+<section class="grid"><article class="list"><div class="row"><h2>Hareketler</h2><button id="export" class="link">CSV indir</button></div>
+<div class="filters"><input type="search" placeholder="İşlem veya kategori ara" id="q" aria-label="Ara"><select id="filter" aria-label="İşlem türü"><option value="">Tüm işlemler</option><option value="in">Gelirler</option><option value="out">Giderler</option></select></div>
+<div id="rows"></div><button class="link" id="clear">Örnek verileri kaldır</button></article>
+<aside><article><div class="row"><h2>Aylık bütçe</h2><button class="link" id="set">Limit belirle</button></div>
+<div class="row numbers"><strong id="spent"></strong><span id="cap"></span></div><div class="track"><div id="bar"></div></div><div class="row note" id="note"></div></article>
+<article><h2>Gider dağılımı</h2><div id="chart"></div><div id="legend"></div></article></aside></section>
+</main>
+<dialog id="edit"><form id="form"><div class="row"><h2 id="heading">İşlem ekle</h2><button type="button" class="close" aria-label="Kapat">×</button></div>
+<div class="pair"><label>İşlem türü<select id="kind"><option value="out">Gider</option><option value="in">Gelir</option></select></label>
+<label>Kategori<select id="cat"></select></label></div>
+<label>İşlem adı<input id="title" required maxlength="64" placeholder="Örn. Market alışverişi"></label>
+<div class="pair"><label>Tutar (TL)<input id="amount" inputmode="decimal" required placeholder="0,00"></label><label>Tarih<input id="day" type="date" min="1900-01-01" max="2100-12-31" required></label></div>
+<p role="alert"></p><div class="row"><button type="button" class="danger" id="del">İşlemi sil</button><button class="primary">Kaydet</button></div></form></dialog>
+<dialog id="budget"><form id="limitform"><div class="row"><h2>Harcama limiti</h2><button type="button" class="close" aria-label="Kapat">×</button></div>
+<label id="limitlabel" for="limit"></label><input id="limit" inputmode="decimal" required><p role="alert"></p><button class="primary">Limiti kaydet</button></form></dialog>
+<script type="module" src="/app.js"></script></html>
